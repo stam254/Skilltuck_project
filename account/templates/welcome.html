@@ -1,0 +1,37 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow-lg p-4 p-md-5 text-center border-0" style="max-width: 600px; border-radius: 20px;">
+    <div class="card-body">
+      <!-- Welcome Icon / Illustration -->
+      <div class="mb-4">
+        <img src="https://via.placeholder.com/120?text=🎉" alt="Welcome Icon" class="img-fluid rounded-circle animate__animated animate__bounceIn">
+      </div>
+
+      <!-- Welcome Message -->
+      <h2 class="text-primary mb-3 animate__animated animate__fadeInDown">
+        Welcome, {{ user.username }}!
+      </h2>
+      <p class="text-muted mb-4 animate__animated animate__fadeIn">
+        Your account has been verified successfully. You're all set to get started.
+      </p>
+
+      <!-- Call-to-Action Button -->
+      <a href="{% url 'post_job' %}" class="btn btn-gradient btn-lg animate__animated animate__fadeInUp" style="
+        background: linear-gradient(45deg, #4f46e5, #06b6d4);
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: transform 0.3s, box-shadow 0.3s;
+      " onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.3)';" 
+         onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+        <i class="fa-solid fa-briefcase me-2"></i> Post Your First Job
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Optional: Animate.css CDN for simple animations -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<!-- Optional: Font Awesome CDN for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.

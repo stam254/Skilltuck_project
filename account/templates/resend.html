@@ -1,0 +1,10 @@
+<div class="container py-5">
+  <h2 class="text-info">Resend activation</h2>
+  {% if error %}<p class="text-warning">{{ error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <input type="email" name="email" class="form-control mb-3" placeholder="Enter your email">
+    <button class="btn btn-info">Send</button>
+  </form>
+</div>
+</div>

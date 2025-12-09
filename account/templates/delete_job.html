@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Job - BlackColor Jobs</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+    background: linear-gradient(135deg, #0f0f14, #1a1a24);
+    color: #e6e6e6;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.delete-container{
+    background: rgba(20,20,30,0.85);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.7);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s forwards;
+}
+@keyframes fadeInUp{
+    to {opacity:1; transform: translateY(0);}
+}
+h2{
+    color: #ff4c4c;
+    margin-bottom: 20px;
+}
+p{
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+.btn-danger{
+    background: #ff4c4c;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.btn-danger:hover{
+    background: #e63946;
+}
+.btn-secondary{
+    background: #6c757d;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.btn-secondary:hover{
+    background: #5a6268;
+}
+.light-mode body{
+    background: linear-gradient(135deg, #f6f6f6, #d9d9d9) !important;
+    color: #111 !important;
+}
+.light-mode .delete-container{
+    background: #ffffffaa !important;
+    color: #111 !important;
+}
+.light-mode .btn-danger{
+    background: #e63946 !important;
+    color: #fff !important;
+}
+.light-mode .btn-secondary{
+    background: #adb5bd !important;
+    color: #111 !important;
+}
+.theme-toggle{
+    margin-top: 20px;
+    cursor: pointer;
+    color: #00bfff;
+}
+</style>
+
+<script>
+function toggleTheme(){document.body.classList.toggle('light-mode')}
+</script>
+</head>
+<body>
+
+<div class="delete-container">
+<h2>Delete Job</h2>
+<p>Are you sure you want to delete "{{ job.title }}"?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Yes, Delete</button>
+  <a href="{% url 'job_list' %}" class="btn btn-secondary"><i class="fa-solid fa-ban"></i> Cancel</a>
+</form>
+<div class="theme-toggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i> Toggle Theme</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
